@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stanley – Termos, mates y botellas</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--ink:#16231c;--muted:#5b6a61;--line:#dde3dc;--brand:#1f4d3a;--brand-ink:#fff;--warn:#a8571b;--img:#eef1ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--surface:#17221c;--ink:#eef3ee;--muted:#9fb0a5;--line:#2a3a31;--brand:#5fb38b;--brand-ink:#0b1510;--warn:#e0a06a;--img:#1f2d25}}
+:root[data-theme="dark"]{--bg:#0f1713;--surface:#17221c;--ink:#eef3ee;--muted:#9fb0a5;--line:#2a3a31;--brand:#5fb38b;--brand-ink:#0b1510;--warn:#e0a06a;--img:#1f2d25}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.hero{background:#10241a;color:#fff;position:relative;overflow:hidden;min-height:460px;display:flex;align-items:center;padding:64px 0}
+.hero-photos{position:absolute;inset:0 0 0 38%;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.hero-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10241a 0%,rgba(16,36,26,.75) 22%,rgba(16,36,26,.15) 60%,rgba(16,36,26,.05) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(64px,13vw,150px);line-height:.85;letter-spacing:.02em;margin:0 0 18px;font-weight:700;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.hero p{margin:0;max-width:34ch;font-size:19px;opacity:.92}
+@media(max-width:800px){
+ .hero{min-height:520px;align-items:flex-end;padding:40px 0 36px}
+ .hero-photos{inset:0}
+ .hero-photos::after{background:linear-gradient(0deg,#10241a 8%,rgba(16,36,26,.7) 45%,rgba(16,36,26,.2) 100%)}
+}
+.perks{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:24px;font-weight:500}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:26px 0 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.img{aspect-ratio:1/1;background:var(--img);display:grid;place-items:center;position:relative}
+.img svg{width:46%;height:auto}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%}
+.img:has(img),.main:has(img),.th button:has(img){background:#fff}
+.tag{position:absolute;top:10px;left:10px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--surface);color:var(--brand);border:1px solid var(--line)}
+.body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-size:15px;font-weight:600;margin:0;min-height:2.8em}
+.price{font-family:"Barlow Condensed",Impact,sans-serif;font-size:32px;font-weight:700;line-height:1}
+.sub{font-size:14px;color:var(--muted)}
+.tr{font-size:15px;font-weight:600;color:var(--brand)}
+.btn{display:block;text-align:center;text-decoration:none;margin-top:auto;border:0;border-radius:8px;padding:11px;font:inherit;font-weight:600;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn[disabled]{background:var(--line);color:var(--muted);cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.card{cursor:pointer}
+.more{background:none;border:0;color:var(--brand);font:inherit;font-weight:600;text-align:left;padding:2px 0;cursor:pointer}
+dialog{border:0;border-radius:14px;padding:0;max-width:880px;width:calc(100% - 24px);background:var(--surface);color:var(--ink);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:12px 22px 24px}
+@media(max-width:700px){.dg{grid-template-columns:1fr}}
+.main{aspect-ratio:1/1;background:var(--img);border-radius:10px;display:grid;place-items:center;cursor:zoom-in;overflow:hidden}
+.main img{width:100%;height:100%;object-fit:contain}
+.main svg{width:46%;height:auto}
+.main.zoom{position:fixed;inset:0;z-index:20;aspect-ratio:auto;border-radius:0;background:rgba(0,0,0,.92);cursor:zoom-out}
+.main.zoom img{max-width:100%;max-height:100%}
+.main.zoom svg{width:30%}
+.th{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.th button{width:64px;height:64px;padding:0;border:2px solid var(--line);border-radius:8px;background:var(--img);cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.th button[aria-current="true"]{border-color:var(--brand)}
+.th img{width:100%;height:100%;object-fit:contain}
+.th svg{width:55%;height:auto}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="hero-photos" aria-hidden="true"><img src="img/hero1.jpg" alt=""><img src="img/hero2.jpg" alt=""></div>
+<div class="wrap">
+<h1>STANLEY</h1>
+<p>Termos, mates, botellas y vasos térmicos para llevar a todos lados.</p>
+<div class="perks"><span>3 cuotas sin interés</span><span>10% off con transferencia o depósito</span></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+<div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+<label>Ordenar por <select id="sort"><option value="rel">Relevancia</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></label>
+</div></div>
+
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<dialog id="dlg" aria-label="Detalle del producto"></dialog>
+<footer><div class="wrap">Precios en pesos argentinos. El descuento por transferencia o depósito bancario es del 10%. Stock sujeto a disponibilidad.</div></footer>
+
+<script>
+// [nombre, categoría, precio, stock (0 = sin stock, 1 = última unidad), color]
+var P=[
+["Termo Stanley 1.40L 114286 Rose Quartz","Termos",169999,2,"rose"],
+["Mate Classic Stanley 236ml Verde 10-09628-001","Mates",76999,1,"green"],
+["Mate Classic Stanley 236ml Rose 10-09628-066","Mates",76999,2,"rose"],
+["Termo Clásico Stanley 950ml c/manija 114576 Black","Termos",149999,2,"black"],
+["Termo Stanley 1.40L 10-13239-006 Verde","Termos",169999,2,"green"],
+["Mate Classic Stanley 236ml Black 10-09628-099","Mates",76999,2,"black"],
+["Bombilla Classic Mate Straw Stanley Green Spoon 10-10302-001","Bombillas",46999,1,"green"],
+["Mate Classic Stanley 0.23L Verde 10-09628-001","Mates",64999,2,"green"],
+["Bombilla Classic Mate Straw Stanley Black Spoon 10-10302-002","Bombillas",46999,3,"black"],
+["Termo Mate System Stanley 800ml Verde 10-10296-017","Termos",162999,1,"green"],
+["Vaso Activate Shaker Stanley 591ml Dried 10-13007-093","Vasos",161999,1,"dried"],
+["Termo Clásico Stanley 950ml c/manija 114632 Rose Quartz","Termos",149999,2,"rose"],
+["Quencher Stanley 1.1L Rose Quartz 10-10824-904","Vasos",135999,1,"rose"],
+["Termo Stanley 1.40L 10-13239-007 Black 2.0","Termos",169999,2,"black"],
+["Termo Clásico Stanley 950ml Verde c/manija 10-11494-008","Termos",149999,3,"green"],
+["Botella Aerolight Flip Straw Rosa Stanley 710ml 10-11283-375","Botellas",124999,1,"rose"],
+["Termo Mate System Stanley 1.2L Verde 10-20725-006","Termos",213999,1,"green"],
+["Botella Térmica Aerolight Transit Flip Stanley 473ml 10-13062-340","Botellas",109999,1,"ash"],
+["Botella Aerolight Flip Straw Black Stanley 710ml 10-11283-164","Botellas",124999,2,"black"],
+["Botella Aerolight Flip Straw Ash Stanley 710ml 10-11283-165","Botellas",124999,1,"ash"],
+["Mate Classic Stanley 0.23L Black 2.0 10-09628-099","Mates",64999,2,"black"],
+["Vaso Café To Go Stanley 236ml Rose Quartz 10-12079-091","Vasos",99999,2,"rose"],
+["Vaso Café To Go Stanley 354ml Dried Pine 10-12080-247","Vasos",99999,1,"dried"],
+["Termo Mate System Stanley 1.2L Rose Quartz 10-10297-018","Termos",192999,1,"rose"],
+["Termo Mate System Stanley 1.2L Negro Logo 10-10297-020","Termos",192999,1,"black"]
+];
+P.forEach(function(p){p[2]+=10000});
+var WA="5491126453243";
+var C={green:"#2f5d46",rose:"#e4aeb0",black:"#232826",ash:"#9a9d98",dried:"#7f8a6c"};
+var cat="Todas";
+function f(n,min){return n.toLocaleString("es-AR",{minimumFractionDigits:min,maximumFractionDigits:2})}
+function stockTxt(s){return s===0?"Sin stock":"En stock"}
+function render(){
+  var s=document.getElementById("sort").value;
+  var l=P.filter(function(p){return cat==="Todas"||p[1]===cat});
+  if(s==="asc")l=l.slice().sort(function(a,b){return a[2]-b[2]});
+  if(s==="desc")l=l.slice().sort(function(a,b){return b[2]-a[2]});
+  document.getElementById("grid").innerHTML=l.map(function(p){
+    var ph=(D[p[0]]||{}).i;
+    return '<article class="card" tabindex="0" data-i="'+P.indexOf(p)+'"><div class="img">'+(ph?'<img loading="lazy" src="'+ph[0]+'" alt="'+p[0]+'">':art(p))+'<span class="tag">'+stockTxt(p[3])+'</span></div>'+
+    '<div class="body"><h3 class="name">'+p[0]+'</h3><div class="price">$'+f(p[2],0)+'</div>'+
+    '<div class="sub">3 x $'+f(p[2]/3,0)+' sin interés</div>'+
+    '<div class="tr">$'+f(p[2]*0.9,2)+' con transferencia o depósito</div>'+
+    '<button class="more">Ver detalles</button>'+(p[3]===0?'<button class="btn" disabled>Sin stock</button>':'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero comprar: '+p[0]+' ($'+f(p[2],0)+')')+'">Comprar</a>')+'</div></article>';
+  }).join("");
+}
+var cats=["Todas","Termos","Mates","Botellas","Bombillas","Vasos"];
+var box=document.getElementById("chips");
+cats.forEach(function(c){
+  var b=document.createElement("button");b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",c===cat);
+  b.onclick=function(){cat=c;[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x.textContent===c)});render()};
+  box.appendChild(b);
+});
+document.getElementById("sort").onchange=render;
+// Descripciones y fotos por producto: D["Nombre exacto"]={d:"descripción breve",i:["img/1.jpg",...]}
+var D={};
+// Fotos por posición en P (fotos oficiales de Stanley, en img/p/). La primera es la de la tarjeta.
+var FOTOS=[["0_0","0_1"],["1_0","1_1","1_2","1_3"],["2_0","2_1"],["3_0","3_1"],["4_0"],["5_0","5_1"],["6_0","6_2","6_1","6_3"],["1_0","1_1","1_2","1_3"],["8_0","8_2","8_1","8_3"],["9_0","9_1","9_2","9_3"],["10_0","10_2","10_3","10_4"],["11_0","11_1"],["12_0","12_1","12_2"],["13_0","13_1","13_2"],["14_0","14_1"],["15_0","15_1","15_2"],["16_0","16_1","16_2","16_3"],["17_0","17_1","17_2"],["18_0","18_1","18_2"],["19_0","19_1","19_2"],["5_0","5_1"],["21_0","21_1","21_2","21_3"],["22_0","22_1"],["23_0","23_1","23_2"],["24_0","24_1","24_2","24_3"]];
+P.forEach(function(p,k){if(FOTOS[k])D[p[0]]={i:FOTOS[k].map(function(n){return "img/p/"+n+".jpg"})}});
+function auto(p){
+  var n=p[0],ml=(n.match(/(\d+)ml/)||[])[1];
+  if(/Termo Stanley 1\.40L/.test(n))return 'Termo clásico de 1,4 L en acero inoxidable 18/8, libre de BPA y con aislamiento al vacío de doble pared. Según Stanley, mantiene el calor hasta 40 horas y el frío hasta 35. Tiene asa plegable, es a prueba de fugas y la tapa se usa como vaso.';
+  if(/Mate System/.test(n))return 'Termo matero de '+(/800ml/.test(n)?'800 ml':'1,2 L')+' en acero inoxidable con aislamiento al vacío de doble pared. Trae tapón cebador de precisión para servir el agua justo en el mate, y la tapa también se puede usar como mate o vaso.';
+  if(/Termo Cl/.test(n))return 'Termo clásico Stanley de 950 ml con manija, en acero inoxidable con aislamiento al vacío de doble pared, para mantener bebidas calientes o frías durante horas. Construcción robusta de la línea Classic.';
+  if(/^Mate Classic/.test(n))return 'Mate Stanley de la línea Classic, de '+(/0\.23L/.test(n)?'230':'236')+' ml. Resistente y pensado para el uso de todos los días.';
+  if(/^Bombilla/.test(n))return 'Bombilla de la línea Classic de Stanley, con terminación tipo cuchara, para combinar con tu mate.';
+  if(/Flip Straw/.test(n))return 'Botella térmica Aerolight de 710 ml con tapa flip y sorbete, para tomar sin tener que destapar.';
+  if(/Transit/.test(n))return 'Botella térmica Aerolight Transit de 473 ml con tapa flip. Tamaño compacto para llevar en la mochila, el auto o el escritorio.';
+  if(/Quencher/.test(n))return 'Vaso Quencher de 1,1 L de Stanley, con capacidad para acompañarte toda la jornada.';
+  if(/Caf/.test(n))return 'Vaso Stanley para café, de '+ml+' ml, para llevar tu bebida a donde vayas.';
+  if(/Shaker/.test(n))return 'Vaso Activate Shaker de 591 ml, pensado para preparar y llevar batidos o suplementos.';
+  return '';
+}
+var dlg=document.getElementById("dlg");
+function art(p,s,n){return s?'<img src="'+s+'" alt="'+p[0]+(n?' – foto '+n:'')+'">':'<svg viewBox="0 0 60 100" aria-hidden="true"><rect x="18" y="2" width="24" height="14" rx="4" fill="'+C[p[4]]+'" opacity=".75"/><rect x="8" y="14" width="44" height="84" rx="10" fill="'+C[p[4]]+'"/></svg>'}
+function openP(i){
+  var p=P[i],d=D[p[0]]||{},m=d.i&&d.i.length?d.i:[null];
+  var buy=p[3]===0?'<button class="btn" disabled>Sin stock</button>':'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero comprar: '+p[0]+' ($'+f(p[2],0)+')')+'">Comprar por WhatsApp</a>';
+  dlg.innerHTML='<div style="display:flex;justify-content:flex-end;padding:12px 16px 0"><button class="chip" id="cl">Cerrar</button></div><div class="dg"><div><div class="main" id="mn" tabindex="0" title="Tocar para ampliar">'+art(p,m[0],1)+'</div>'+
+  (m.length>1?'<div class="th">'+m.map(function(s,k){return '<button data-k="'+k+'" aria-label="Ver foto '+(k+1)+'"'+(k===0?' aria-current="true"':'')+'>'+art(p,s,k+1)+'</button>'}).join('')+'</div>':'')+
+  '</div><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:22px">'+p[0]+'</h2><div class="sub">'+stockTxt(p[3])+'</div><div class="price">$'+f(p[2],0)+'</div><div class="sub">3 x $'+f(p[2]/3,0)+' sin interés</div><div class="tr">$'+f(p[2]*0.9,2)+' con transferencia o depósito</div>'+
+  ((d.d||auto(p))?'<p style="margin:8px 0 0">'+(d.d||auto(p))+'</p>':'')+'<div style="margin-top:auto;display:flex;flex-direction:column">'+buy+'</div></div></div>';
+  var mn=dlg.querySelector('#mn');
+  mn.onclick=function(){mn.classList.toggle('zoom')};
+  mn.onkeydown=function(e){if(e.key==='Enter')mn.classList.toggle('zoom')};
+  dlg.querySelector('#cl').onclick=function(){dlg.close()};
+  [].forEach.call(dlg.querySelectorAll('.th button'),function(b){b.onclick=function(){var k=+b.dataset.k;mn.innerHTML=art(p,m[k],k+1);[].forEach.call(dlg.querySelectorAll('.th button'),function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true')}});
+  dlg.showModal();
+}
+dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+var gr=document.getElementById("grid");
+gr.onclick=function(e){if(e.target.closest("a,.btn"))return;var c=e.target.closest(".card");if(c)openP(+c.dataset.i)};
+gr.onkeydown=function(e){if(e.key==="Enter"&&e.target.classList.contains("card"))openP(+e.target.dataset.i)};
+render();
+</script>
+</body>
+</html>
