@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stanley – Termos, mates y botellas</title>
+<title>Casa Original – Termos, muebles y más</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="description" content="Termos, mates, bombillas, botellas y vasos Stanley originales, con caja y garantía. 3 cuotas sin interés o 10% off por transferencia. Comprá por WhatsApp.">
+<meta name="description" content="Casa Original: productos originales, con caja y garantía. 3 cuotas sin interés o 10% off por transferencia. Comprá por WhatsApp.">
 <meta name="theme-color" content="#ece9e1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2310241a%22/%3E%3Cpath d=%22M5 22l6-8 4 5 3-4 9 7%22 fill=%22none%22 stroke=%22%237fbf9a%22 stroke-width=%222.6%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,100;1,9..144,500..700,100&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,100;1,9..144,500..700,100&family=Montserrat:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ece9e1;--surface:#f6f4ef;--ink:#151a16;--muted:#565e55;--line:rgba(21,26,22,.12);--brand:#2f5d46;--brand-ink:#f6f4ef;--warn:#2f5d46;--img:#fff;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -785,6 +785,94 @@ body{font-size:15.5px}
 .steps.in li{transform:none}
 @media(max-width:860px){.buy-in>div{grid-template-columns:1fr;gap:24px}}
 @media(prefers-reduced-motion:reduce){.cutpic .cp-float,.cutpic .cp-shadow{animation:none}}
+
+/* ===== Diseño universal: el color lo pone el producto ===== */
+@property --t1{syntax:'<color>';inherits:true;initial-value:#3f7a5c}
+@property --t2{syntax:'<color>';inherits:true;initial-value:#24452f}
+@property --t3{syntax:'<color>';inherits:true;initial-value:#12281b}
+@property --w1{syntax:'<color>';inherits:true;initial-value:#3f7a5c}
+@property --w2{syntax:'<color>';inherits:true;initial-value:#24452f}
+@property --w3{syntax:'<color>';inherits:true;initial-value:#12281b}
+:root{--accent:var(--t2);--accent-h:var(--t3);--brand:var(--t2);transition:--t1 1.2s ease,--t2 1.2s ease,--t3 1.2s ease}
+.h2-card{background:radial-gradient(48% 58% at 72% 50%,var(--t1) 0%,transparent 70%),linear-gradient(155deg,var(--t2) 0%,color-mix(in srgb,var(--t2) 50%,var(--t3)) 60%,var(--t3) 100%)}
+.hero.hero2 .h2-kicker{color:rgba(246,241,227,.8)}
+.h2-btn{color:var(--t3)}
+.s-cap{background:color-mix(in srgb,var(--t3) 55%,transparent)}
+.s-cap:hover{background:color-mix(in srgb,var(--t3) 78%,transparent)}
+.s-go{color:rgba(246,241,227,.85)}
+.topnav.solid{background:color-mix(in srgb,var(--t3) 86%,transparent)}
+.final-card{background:radial-gradient(70% 95% at 50% 125%,color-mix(in srgb,var(--t1) 55%,transparent),transparent 65%),var(--t2)}
+.progress{background:var(--t2)}
+/* Palabra grande y frase cambian con cada producto */
+.hero.hero2 .h2-title,.hero.hero2 .h2-sub{transition:opacity .3s ease,transform .3s ease,filter .3s ease}
+.hero.hero2 .h2-title.swap,.hero.hero2 .h2-sub.swap{opacity:0;transform:translateY(16px);filter:blur(8px)}
+.hero.hero2 .h2-title.long{font-size:clamp(56px,7.6vw,118px)}
+@media(max-width:860px){.hero.hero2 .h2-title.long{font-size:clamp(48px,14vw,88px)}}
+/* Por qué nosotros: foto que rota con su color */
+.why-pic.cutpic{transition:--w1 .9s ease,--w2 .9s ease,--w3 .9s ease;background:radial-gradient(55% 55% at 50% 45%,var(--w1) 0%,transparent 72%),linear-gradient(155deg,var(--w2),var(--w3))}
+.why-pic.cutpic .why-img{left:50%;translate:-50% 0;height:78%;transition:opacity .45s ease,scale .45s ease}
+.why-pic.cutpic .why-img.out{opacity:0;scale:.92}
+/* Marca arriba del nombre cuando hay más de una */
+.card .brand{margin:0;font:700 10.5px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){:root,.why-pic.cutpic{transition:none}.hero.hero2 .h2-title,.hero.hero2 .h2-sub{transition:none}}
+
+/* ===== Tipografía de las secciones de abajo ===== */
+.sec-head h2,.pt-n,.st-n,.foot-mark,.card .price,dialog .price,.points h3,.steps h3,.faq summary{font-family:"Bricolage Grotesque",var(--body),sans-serif;font-variation-settings:normal;font-style:normal}
+.sec-head h2{font-weight:800;letter-spacing:-.045em;line-height:.98}
+.pt-n,.st-n{font-weight:800;letter-spacing:-.04em}
+.card .price,dialog .price{font-weight:800;letter-spacing:-.04em;font-size:30px}
+.points h3,.steps h3{font-weight:700;letter-spacing:-.02em;font-size:19px}
+.faq summary{font-weight:600;letter-spacing:-.01em;font-size:17px}
+.foot-mark{font-weight:800;letter-spacing:-.06em}
+/* ===== Filtros: marca + categoría ===== */
+.chips{flex-direction:column;align-items:stretch;gap:10px;min-width:0;flex:1}
+.chips .brands,.chips .cats{display:flex;gap:8px;flex-wrap:wrap}
+.chip.bchip{font-weight:700;padding:9px 18px}
+.chip.bchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:860px){.chips .brands,.chips .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.chips .brands::-webkit-scrollbar,.chips .cats::-webkit-scrollbar{display:none}.chips .chip{flex:none}}
+/* ===== Tarjeta: colores y "desde" ===== */
+.sw{display:flex;align-items:center;gap:5px;margin:2px 0 2px}
+.sw i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sw span{font-size:12px;color:var(--muted);margin-left:4px}
+.price .from{display:block;font:600 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+/* ===== Detalle: opciones ===== */
+.opt{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt-l{font:700 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.opt-r{display:flex;flex-wrap:wrap;gap:8px}
+.ob{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--edge2);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ob i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.ob[aria-pressed="true"]{border-color:var(--ink);background:rgba(21,26,22,.06)}
+.ob.one{cursor:default}
+.btn.wait{opacity:.55}
+.opt-c.shake{animation:shk .45s ease}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* ===== Banner: fotos de cualquier forma ===== */
+.s-back.solo{width:92%;height:84%;object-fit:contain;object-position:50% 100%}
+.h2-thumbs{flex-wrap:wrap}
+.h2-thumb img{object-fit:contain}
+@media(max-width:860px){.h2-thumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;max-width:100%}.h2-thumbs::-webkit-scrollbar{display:none}.h2-thumb{flex:none}}
+.bar .wrap{flex-wrap:nowrap;align-items:flex-start}
+.bar .wrap>label{flex:none;white-space:nowrap}
+@media(max-width:860px){.bar .wrap{flex-direction:column;align-items:stretch}.bar .wrap>label{align-self:flex-end}}
+
+/* ===== Scroll más liviano ===== */
+.tapes,.sec-head h2{--vel:0}
+.amb{contain:strict;transform:translateZ(0)}
+.amb::after{mix-blend-mode:normal;opacity:.05}
+.bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(236,233,225,.97)}
+.card{transition:opacity .45s var(--ease),transform .5s var(--ease),box-shadow .25s ease,border-color .25s ease;transition-delay:var(--d,0ms),var(--d,0ms),0s,0s;transform:translateY(28px) scale(.98)}
+.card.seen{transform:none}
+/* ===== Fotos de abajo que rotan ===== */
+.why-pic.cutpic,.gift-pic.cutpic{transition:--w1 .9s ease,--w2 .9s ease,--w3 .9s ease;background:radial-gradient(55% 55% at 50% 45%,var(--w1) 0%,transparent 72%),linear-gradient(155deg,var(--w2),var(--w3))}
+.cutpic img.rot-img{position:absolute;left:50%;bottom:11%;translate:-50% 0;height:76%;width:84%;object-fit:contain;object-position:50% 100%;transition:opacity .45s ease,scale .45s ease;filter:drop-shadow(0 30px 28px rgba(0,0,0,.35))}
+.cutpic img.rot-img.out{opacity:0;scale:.92}
+.cutpic.light{background:#f4f1ea}
+.cutpic.light img.rot-img{mix-blend-mode:multiply;filter:none;height:80%;bottom:8%}
+.cutpic.light .cp-shadow{opacity:.35}
+@media(prefers-reduced-motion:reduce){.gift-pic.cutpic{transition:none}}
+.foot-mark{font-size:14.2vw;white-space:nowrap;text-align:center;overflow:visible}
+.topnav .logo{white-space:nowrap}
+@media(max-width:560px){.topnav .logo{letter-spacing:.2em;font-size:12px}}
 </style>
 </head>
 <body id="top">
@@ -792,18 +880,18 @@ body{font-size:15.5px}
 <a class="skip" href="#catalogo">Saltar al catálogo</a>
 <div class="amb" aria-hidden="true"></div>
 
-<nav class="topnav wrap" aria-label="Principal"><a class="logo" href="#top">STANLEY</a><div class="nav-links"><a href="#catalogo">Catálogo</a><a href="#porque">Por qué Stanley</a><a href="#preguntas">Preguntas</a></div><a class="nav-wa mag" href="https://wa.me/5491126453243?text=Hola!%20Quiero%20consultar%20por%20los%20productos%20Stanley." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Escribinos</span></a></nav>
+<nav class="topnav wrap" aria-label="Principal"><a class="logo" href="#top">CASA ORIGINAL</a><div class="nav-links"><a href="#catalogo">Catálogo</a><a href="#porque">Por qué nosotros</a><a href="#preguntas">Preguntas</a></div><a class="nav-wa mag" href="https://wa.me/5491126453243?text=Hola!%20Quiero%20consultar%20por%20los%20productos." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Escribinos</span></a></nav>
 <header class="hero hero2">
 <div class="h2-card">
 <div class="h2-text">
 <p class="h2-kicker">Originales · Con caja y garantía</p>
 <h1 class="h2-title">Stanley</h1>
-<p class="h2-sub">Para el mate de todos los días. Y para el de la ruta.</p>
-<div class="h2-cta"><a class="h2-btn mag" href="#catalogo">Ver catálogo</a><a class="h2-ghost" href="https://wa.me/5491126453243?text=Hola!%20Quiero%20consultar%20por%20los%20productos%20Stanley." target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+<p class="h2-sub" aria-live="polite">Para el mate de todos los días. Y para el de la ruta.</p>
+<div class="h2-cta"><a class="h2-btn mag" href="#catalogo">Ver catálogo</a><a class="h2-ghost" href="https://wa.me/5491126453243?text=Hola!%20Quiero%20consultar%20por%20los%20productos." target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
 </div>
-<div class="h2-stage" aria-roledescription="carrusel" aria-label="Productos destacados"><figure class="slide on" data-k="0" aria-hidden="false"><span class="s-shadow"></span><div class="s-float"><img class="s-back solo" src="img/cut/hero-green.png" alt="Termo Mate System 1.2L Verde"></div><button class="s-cap" type="button" data-p="16" tabindex="0"><span class="s-n">Termo Mate System 1.2L</span><span class="s-c">Verde</span><span class="s-p" data-price="16"></span><span class="s-go">Ver producto</span></button></figure><figure class="slide" data-k="1" aria-hidden="true"><span class="s-shadow"></span><div class="s-float"><img class="s-back solo" src="img/cut/hero-rose.png" alt="Termo Mate System 1.2L Rose Quartz" loading="lazy"></div><button class="s-cap" type="button" data-p="23" tabindex="-1"><span class="s-n">Termo Mate System 1.2L</span><span class="s-c">Rose Quartz</span><span class="s-p" data-price="23"></span><span class="s-go">Ver producto</span></button></figure><figure class="slide" data-k="2" aria-hidden="true"><span class="s-shadow"></span><div class="s-float"><img class="s-back solo" src="img/cut/hero-black.png" alt="Termo Mate System 1.2L Negro" loading="lazy"></div><button class="s-cap" type="button" data-p="24" tabindex="-1"><span class="s-n">Termo Mate System 1.2L</span><span class="s-c">Negro</span><span class="s-p" data-price="24"></span><span class="s-go">Ver producto</span></button></figure><figure class="slide" data-k="3" aria-hidden="true"><span class="s-shadow"></span><div class="s-float"><img class="s-back solo" src="img/cut/hero-quencher.png" alt="Quencher 1.1L Rose Quartz" loading="lazy"></div><button class="s-cap" type="button" data-p="12" tabindex="-1"><span class="s-n">Quencher 1.1L</span><span class="s-c">Rose Quartz</span><span class="s-p" data-price="12"></span><span class="s-go">Ver producto</span></button></figure></div>
-<div class="h2-thumbs" role="tablist" aria-label="Elegí un producto"><button class="h2-thumb" type="button" role="tab" data-k="0" aria-selected="true" aria-label="Ver Termo Mate System 1.2L Verde"><img src="img/cut/hero-green.png" alt=""></button><button class="h2-thumb" type="button" role="tab" data-k="1" aria-selected="false" aria-label="Ver Termo Mate System 1.2L Rose Quartz"><img src="img/cut/hero-rose.png" alt=""></button><button class="h2-thumb" type="button" role="tab" data-k="2" aria-selected="false" aria-label="Ver Termo Mate System 1.2L Negro"><img src="img/cut/hero-black.png" alt=""></button><button class="h2-thumb" type="button" role="tab" data-k="3" aria-selected="false" aria-label="Ver Quencher 1.1L Rose Quartz"><img src="img/cut/hero-quencher.png" alt=""></button></div>
-<div class="h2-dots" aria-hidden="true"><span data-k="0" class="on"></span><span data-k="1"></span><span data-k="2"></span><span data-k="3"></span></div>
+<div class="h2-stage" aria-roledescription="carrusel" aria-label="Productos destacados"></div>
+<div class="h2-thumbs" role="tablist" aria-label="Elegí un producto"></div>
+<div class="h2-dots" aria-hidden="true"></div>
 </div>
 </header>
 <section class="trust" aria-label="Por qué comprar acá"><div class="wrap trust-in stagger"><div class="trust-item" style="--i:0"><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><strong>Originales</strong><span>Con caja y garantía</span></div></div><div class="trust-item" style="--i:1"><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><div><strong>3 cuotas sin interés</strong><span>Pagás en partes, sin recargo</span></div></div><div class="trust-item" style="--i:2"><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 15l2 2-2 2"/></svg></span><div><strong>10% off</strong><span>Por transferencia o depósito</span></div></div><div class="trust-item" style="--i:3"><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><strong>Comprás por WhatsApp</strong><span>Te respondemos y coordinamos</span></div></div></div></section>
@@ -819,19 +907,19 @@ body{font-size:15.5px}
 
 <main class="wrap" id="main"><div class="grid" id="grid"></div></main></div>
 <section class="why" id="porque" aria-labelledby="why-t"><div class="wrap why-in">
-<div class="why-pic cutpic reveal" data-sp><div class="cp-float"><img class="cp-a" src="img/cut/4_0.png" alt="Termo Stanley 1,4 L verde" loading="lazy"><img class="cp-b" src="img/cut/6_0.png" alt="" loading="lazy"></div><span class="cp-shadow" aria-hidden="true"></span><span class="why-badge">Uso diario</span></div>
+<div class="why-pic cutpic reveal" data-sp data-fotos="porque"><div class="cp-float"><img class="rot-img" src="img/cut/hero-green.png" alt="" loading="lazy"></div><span class="cp-shadow" aria-hidden="true"></span><span class="why-badge">Original</span></div>
 <div>
-<div class="sec-head reveal"><p class="eyebrow">Por qué Stanley</p><h2 id="why-t">Se paga con el tiempo.</h2><p>Lo comprás una vez y te acompaña años: en casa, en el trabajo y en la ruta.</p></div>
+<div class="sec-head reveal"><p class="eyebrow">Por qué nosotros</p><h2 id="why-t">Lo que ves es lo que llega.</h2><p>Productos originales de cada marca, con precio claro y alguien que te responde.</p></div>
 <ol class="points stagger">
-<li style="--i:0"><span class="pt-n">01</span><div><h3>Agua caliente por horas</h3><p>Acero inoxidable con doble pared al vacío. El agua sigue caliente mucho después de cargarla.</p></div></li>
-<li style="--i:1"><span class="pt-n">02</span><div><h3>Pico cebador</h3><p>Los Mate System traen tapón cebador: el agua cae justo en el mate, sin chorrear.</p></div></li>
-<li style="--i:2"><span class="pt-n">03</span><div><h3>Hecho para durar</h3><p>Acero inoxidable 18/8 y tapas firmes, pensados para usarlos todos los días, adentro o al aire libre.</p></div></li>
+<li style="--i:0"><span class="pt-n">01</span><div><h3>Originales, con caja</h3><p>Todo viene sellado en su caja original, con la garantía de la marca adentro.</p></div></li>
+<li style="--i:1"><span class="pt-n">02</span><div><h3>Precio claro</h3><p>3 cuotas sin interés, o 10% off si pagás por transferencia o depósito.</p></div></li>
+<li style="--i:2"><span class="pt-n">03</span><div><h3>Te ayudamos a elegir</h3><p>Escribinos por WhatsApp, te contamos las diferencias y coordinamos la entrega.</p></div></li>
 </ol>
 </div>
 </div></section>
 <section class="buy" data-sp id="comprar" aria-labelledby="buy-t"><svg class="topo" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300 C150 250 260 330 420 280 S700 200 860 250 1080 300 1200 240"/><path d="M0 330 C160 290 280 360 440 315 S720 240 880 285 1090 335 1200 280"/><path d="M0 360 C170 330 300 390 460 350 S740 285 900 320 1100 365 1200 320"/><path d="M0 120 C180 80 320 150 480 110 S760 40 920 80 1110 130 1200 90"/><path d="M0 150 C170 115 300 180 460 145 S740 80 900 115 1100 160 1200 125"/></svg><div class="wrap buy-in">
 <div>
-<div class="sec-head reveal"><p class="eyebrow">Cómo comprar</p><h2 id="buy-t">Más fácil que cebar un mate.</h2><p>Tres pasos y lo tenés.</p></div>
+<div class="sec-head reveal"><p class="eyebrow">Cómo comprar</p><h2 id="buy-t">Comprar es así de fácil.</h2><p>Tres pasos y lo tenés.</p></div>
 <ol class="steps reveal-only">
 <li><span class="st-n">1</span><div><h3>Elegí</h3><p>Mirá el catálogo y tocá el que te guste para ver fotos y detalles.</p></div></li>
 <li><span class="st-n">2</span><div><h3>Escribinos</h3><p>Tocá Comprar y se abre WhatsApp con el producto y el precio ya escritos.</p></div></li>
@@ -841,19 +929,16 @@ body{font-size:15.5px}
 </div></section>
 <section class="gift" aria-labelledby="gift-t"><div class="wrap gift-in">
 <div class="sec-head reveal"><p class="eyebrow">Para regalar</p><h2 id="gift-t">Un regalo que se usa todos los días.</h2><p>Viene en su caja original, listo para entregar. Contanos para quién es y te ayudamos a elegir.</p>
-<p style="margin-top:24px"><a class="btn-line" href="https://wa.me/5491126453243?text=Hola%21%20Quiero%20regalar%20un%20Stanley%2C%20me%20ayud%C3%A1s%20a%20elegir%3F" target="_blank" rel="noopener">Ayudame a elegir un regalo</a></p></div>
-<div class="gift-pic cutpic reveal" data-sp><div class="cp-float"><img class="cp-a" src="img/cut/0_0.png" alt="Termo Stanley 1,4 L Rose Quartz" loading="lazy"><img class="cp-m" src="img/cut/2_0.png" alt="Mate Stanley Rose Quartz" loading="lazy"></div><span class="cp-shadow" aria-hidden="true"></span></div>
+<p style="margin-top:24px"><a class="btn-line" href="https://wa.me/5491126453243?text=Hola%21%20Quiero%20hacer%20un%20regalo%2C%20me%20ayud%C3%A1s%20a%20elegir%3F" target="_blank" rel="noopener">Ayudame a elegir un regalo</a></p></div>
+<div class="gift-pic cutpic reveal" data-sp data-fotos="regalo"><div class="cp-float"><img class="rot-img" src="img/cut/hero-rose.png" alt="" loading="lazy"></div><span class="cp-shadow" aria-hidden="true"></span></div>
 </div></section>
 <section class="faq" id="preguntas" aria-labelledby="faq-t"><div class="wrap faq-in">
 <div class="sec-head reveal"><p class="eyebrow">Preguntas</p><h2 id="faq-t">Lo que todos nos preguntan.</h2><p>Si tu duda no está acá, escribinos.</p></div>
-<div class="faq-list reveal"><details><summary>¿Son originales?</summary><div class="faq-a">Sí. Todos los productos son originales y vienen en su caja, con la garantía adentro.</div></details><details><summary>¿Cómo pago?</summary><div class="faq-a">En 3 cuotas sin interés, o con 10% de descuento si pagás por transferencia o depósito.</div></details><details><summary>¿Cómo lo recibo?</summary><div class="faq-a">Lo coordinamos por WhatsApp según dónde estés.</div></details><details><summary>¿Hay stock de todo?</summary><div class="faq-a">Todo lo que ves en el catálogo está disponible. Si algo se agota, te avisamos por WhatsApp.</div></details><details><summary>¿Cuál me conviene?</summary><div class="faq-a">Para el mate, un Mate System o un termo clásico con su mate. Para el día a día, una botella o un vaso. Si dudás, escribinos y te ayudamos.</div></details></div>
+<div class="faq-list reveal"><details><summary>¿Son originales?</summary><div class="faq-a">Sí. Todos los productos son originales y vienen en su caja, con la garantía adentro.</div></details><details><summary>¿Cómo pago?</summary><div class="faq-a">En 3 cuotas sin interés, o con 10% de descuento si pagás por transferencia o depósito.</div></details><details><summary>¿Cómo lo recibo?</summary><div class="faq-a">Lo coordinamos por WhatsApp según dónde estés.</div></details><details><summary>¿Hay stock de todo?</summary><div class="faq-a">Todo lo que ves en el catálogo está disponible. Si algo se agota, te avisamos por WhatsApp.</div></details><details><summary>¿Cuál me conviene?</summary><div class="faq-a">Depende de para qué lo quieras. Contanos cómo lo vas a usar y te recomendamos el mejor para vos.</div></details></div>
 </div></section>
-<section class="final" aria-labelledby="final-t"><div class="wrap"><div class="final-card" data-sp><svg class="topo" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300 C150 250 260 330 420 280 S700 200 860 250 1080 300 1200 240"/><path d="M0 330 C160 290 280 360 440 315 S720 240 880 285 1090 335 1200 280"/><path d="M0 360 C170 330 300 390 460 350 S740 285 900 320 1100 365 1200 320"/><path d="M0 120 C180 80 320 150 480 110 S760 40 920 80 1110 130 1200 90"/><path d="M0 150 C170 115 300 180 460 145 S740 80 900 115 1100 160 1200 125"/></svg>
-<h2 id="final-t">¿Cuál te llevás?</h2><p>Escribinos por WhatsApp y te respondemos.</p>
-<a class="btn-wa mag" href="https://wa.me/5491126453243?text=Hola%21%20Quiero%20comprar%20un%20Stanley." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escribir por WhatsApp</a>
-</div></div></section>
+
 <dialog id="dlg" aria-label="Detalle del producto"></dialog>
-<footer><div class="wrap">Precios en pesos argentinos. El descuento por transferencia o depósito bancario es del 10%. Stock sujeto a disponibilidad.<span class="legal">Revendedor independiente. No somos la tienda oficial de Stanley.</span></div><div class="foot-mark" aria-hidden="true">STANLEY</div></footer>
+<footer><div class="wrap">Precios en pesos argentinos. El descuento por transferencia o depósito bancario es del 10%. Stock sujeto a disponibilidad.<span class="legal">Revendedor independiente. No somos la tienda oficial de las marcas que vendemos.</span></div><div class="foot-mark" aria-hidden="true">CASA ORIGINAL</div></footer>
 
 <script>
 // [nombre, categoría, precio, stock (0 = sin stock, 1 = última unidad), color]
@@ -884,7 +969,95 @@ var P=[
 ["Termo Mate System Stanley 1.2L Rose Quartz 10-10297-018","Termos",192999,1,"rose"],
 ["Termo Mate System Stanley 1.2L Negro Logo 10-10297-020","Termos",192999,1,"black"]
 ];
-P.forEach(function(p){p[2]+=10000});
+
+// Muebles: [nombre, categoría, precio de lista, stock, color, marca, colores, variantes [nombre, precio de lista], fotos, descripción]
+var NNB=["Natural","Negro","Blanco"],NNBM=["Natural","Negro","Blanco","Marrón"],NN=["Natural","Negro"];
+P=P.concat([
+["Silla Tulum","Sillas",37520,2,"natural","Muebles",NNB,null,["tulum.jpg"],"Medidas: 88 x 47 x 42 cm."],
+["Silla Tulum Max","Sillas",40795,2,"natural","Muebles",NNB,null,["tulum-max.jpg"],"Respaldo más alto. Medidas: 98 x 47 x 42 cm."],
+["Silla Tulum Entrelazada","Sillas",42524,2,"natural","Muebles",NNB,null,["tulum-entrelazada.png"],"Tejido entrelazado. Medidas: 88 x 47 x 42 cm."],
+["Silla Tulum Max Entrelazada","Sillas",48165,2,"natural","Muebles",NNB,null,["tulum-max-entrelazada.png"],"Tejido entrelazado y respaldo alto. Medidas: 98 x 47 x 42 cm."],
+["Silla Tulum Cabecera","Sillas",41555,2,"natural","Muebles",NNB,null,["tulum-cabecera.jpg"],"Con apoyabrazos. Medidas: 88 x 47 x 42 cm."],
+["Silla Tulum Max Cabecera","Sillas",45616,2,"natural","Muebles",NNB,null,["tulum-max-cabecera.jpg"],"Con apoyabrazos y respaldo alto."],
+["Silla Asunción","Sillas",31816,2,"natural","Muebles",NNB,null,["asuncion.png"],""],
+["Silla Maroma","Sillas",35607,2,"natural","Muebles",NNB,null,["maroma.png"],"Medidas: 92 x 47 x 42 cm."],
+["Silla Málaga","Sillas",53710,2,"natural","Muebles",NNB,null,["malaga.jpg"],""],
+["Silla Acapulco Caño","Sillas",32167,2,"natural","Muebles",NNB,null,["acapulco-cano.png"],""],
+["Silla Acapulco Hierro","Sillas",35844,2,"natural","Muebles",NNB,null,["acapulco-hierro.png"],""],
+["Silla Capri","Sillas",37863,2,"natural","Muebles",NNB,null,["capri.png"],""],
+["Silla Capri Entrelazada","Sillas",46248,2,"natural","Muebles",NNB,null,["capri-entrelazada.png"],"Tejido entrelazado."],
+["Silla Hexagonal","Sillas",50580,2,"natural","Muebles",NNB,null,["hexagonal.png"],""],
+["Silla Wafle","Sillas",48441,2,"natural","Muebles",NNB,null,["wafle.png"],""],
+["Banqueta Tulum","Banquetas",41017,2,"natural","Muebles",NNB,null,["b-tulum.jpg"],"Medidas: 114 x 75 x 42 cm."],
+["Banqueta Tulum Entrelazada","Banquetas",46103,2,"natural","Muebles",NNB,null,["b-tulum-entrelazada.png"],"Tejido entrelazado."],
+["Banqueta Gervasoni","Banquetas",42247,2,"natural","Muebles",NNB,null,["b-gervasoni.jpg"],""],
+["Banqueta Gervasoni Entrelazada","Banquetas",46859,2,"natural","Muebles",NNB,null,["b-gervasoni-entrelazada.png"],"Tejido entrelazado."],
+["Banqueta Hexagonal","Banquetas",53178,2,"natural","Muebles",NNB,null,["b-hexagonal.jpg"],""],
+["Banqueta Wafle","Banquetas",51530,2,"natural","Muebles",NNB,null,["b-wafle.jpg"],""],
+["Banqueta Gervasoni Niños","Banquetas",32269,2,"natural","Muebles",NNB,null,["b-gervasoni-ninos.png"],"Tamaño para chicos."],
+["Sillón Gervasoni","Sillones",52352,2,"natural","Muebles",NNB,null,["s-gervasoni.png", "almohadon.jpg"],"El almohadón se vende aparte."],
+["Sillón Gervasoni Entrelazado","Sillones",60217,2,"natural","Muebles",NNB,null,["s-gervasoni-entrelazado.png"],"Medidas: 76 x 40 x 70 cm."],
+["Sillón Gervasoni Doble","Sillones",75948,2,"natural","Muebles",NNB,null,["s-gervasoni-doble.jpg", "almohadon-doble.jpg"],"Para dos personas. Medidas: 40 x 74 x 123 cm. El almohadón se vende aparte."],
+["Sillón Gervasoni Doble Entrelazado","Sillones",86381,2,"natural","Muebles",NNB,null,["s-gervasoni-doble-entrelazado.png"],"Para dos personas, con tejido entrelazado."],
+["Sillón Gervasoni Niños","Sillones",31970,2,"natural","Muebles",NNB,null,["s-gervasoni-ninos.jpg"],"Tamaño para chicos."],
+["Sillón Kyoto","Sillones",57567,2,"natural","Muebles",NNB,null,["s-kyoto.jpg"],""],
+["Sillón Huatulco","Sillones",40924,2,"natural","Muebles",NNBM,null,["s-huatulco.jpg"],"Medidas: 88 x 42 x 80 cm."],
+["Sillón Maroma Cabecera","Sillones",43823,2,"natural","Muebles",NNB,null,["s-maroma-cabecera.jpg"],"Con apoyabrazos. Medidas: 87 x 47 x 57 cm."],
+["Sillón Nattivo","Sillones",142079,2,"natural","Muebles",NNB,null,["s-nattivo.png"],"Respaldo alto, con almohadón."],
+["Sillón Puff","Sillones",124119,2,"natural","Muebles",NNB,null,["s-puff.png", "s-puff-2.jpg"],""],
+["Combo Capri","Combos",99999,2,"natural","Muebles",NN,null,["combo-capri.jpg"],"Dos sillas Capri más una mesa ratona con vidrio."],
+["Combo Acapulco","Combos",90000,2,"natural","Muebles",NN,null,["combo-acapulco.jpg"],"Dos sillas Acapulco más una mesa ratona con vidrio."],
+["Combo Acapulco Hierro","Combos",97000,2,"natural","Muebles",NN,null,["acapulco-hierro.png", "combo-acapulco.jpg"],"Dos sillas Acapulco Hierro más una mesa ratona con vidrio."],
+["Mesa Tejida Tulum 120 x 60","Mesas",81240,2,"natural","Muebles",NNB,[["Solo base",81240],["Con vidrio",204240]],["base-120.jpg", "base-amb.jpg"],"Base tejida para mesa de 120 x 60 cm."],
+["Mesa Tejida Tulum 160 x 80","Mesas",89253,2,"natural","Muebles",NNB,[["Solo base",89253],["Con vidrio",224253]],["base-160.jpg", "base-amb.jpg"],"Base tejida para mesa de 160 x 80 cm."],
+["Mesa Griega","Mesas",42120,2,"natural","Muebles",NN,[["Sin vidrio",42120],["Con vidrio",51520]],["m-griega.jpg"],""],
+["Mesa Círculo Espejo","Mesas",27591,2,"natural","Muebles",NNB,[["Sin vidrio",27591],["Con vidrio",37291]],["m-circulo.png"],""],
+["Mesa Cambridge","Mesas",25862,2,"natural","Muebles",NNB,null,["m-cambridge.png"],""],
+["Mesa Ratona Romboidal","Mesas",25815,2,"natural","Muebles",NNB,[["Sin vidrio",25815],["Con vidrio",35215]],["m-romboidal.jpg"],""],
+["Mesa Ratona Clásica","Mesas",21046,2,"natural","Muebles",NNB,[["Sin vidrio",21046],["Con vidrio",30446]],["m-clasica.jpg"],""],
+["Mesa Ratona Tambor","Mesas",23225,2,"natural","Muebles",NNB,[["Sin vidrio",23225],["Con vidrio",32625]],["m-tambor.png"],""],
+["Mesa Ratona Arena","Mesas",29429,2,"natural","Muebles",NNB,[["Sin vidrio",29429],["Con vidrio",38829]],["m-arena.png"],""],
+["Mesa Ratona Londres","Mesas",45744,2,"natural","Muebles",NNB,null,["m-londres.jpg"],"Viene con vidrio."],
+["Hamaca Tailandesa","Hamacas y reposeras",62896,2,"natural","Muebles",["Natural"],null,["h-tailandesa.png"],""],
+["Hamaca Flor","Hamacas y reposeras",170968,2,"natural","Muebles",["Natural"],null,["h-flor.png"],""],
+["Hamaca Nido","Hamacas y reposeras",39969,2,"natural","Muebles",NNB,null,["h-nido.jpg"],""],
+["Pie de Hamaca","Hamacas y reposeras",91000,2,"natural","Muebles",["Negro"],null,["h-pie.jpg"],""],
+["Reposera Entrelazada","Hamacas y reposeras",138690,2,"natural","Muebles",NNBM,null,["reposera.png"],""],
+["Apoya Pie Entrelazado","Hamacas y reposeras",33682,2,"natural","Muebles",NNB,null,["apoyapie.png"],""],
+["Apoya Pie Doble Entrelazado","Hamacas y reposeras",46144,2,"natural","Muebles",NNB,null,["apoyapie-doble.jpg"],""],
+["Lámpara Venezia","Lámparas",30145,2,"natural","Muebles",NNB,null,["l-venezia.png"],"Lámpara de mesa."],
+["Lámpara Trípode Alta","Lámparas",52224,2,"natural","Muebles",NNB,null,["l-tripode.png"],"Lámpara de pie."],
+["Lámpara Diamante","Lámparas",33384,2,"natural","Muebles",NNBM,null,["l-diamante.jpg"],"Lámpara colgante."],
+["Lámpara Ondulada","Lámparas",27297,2,"natural","Muebles",NNBM,null,["l-ondulada.jpg"],"Lámpara colgante."],
+["Macetera Oda","Deco",29490,2,"natural","Muebles",NNB,null,["oda.jpg"],""],
+["Macetero Kala","Deco",33315,2,"natural","Muebles",null,null,["kala.jpg"],""],
+["Perchero","Deco",22109,2,"natural","Muebles",["Negro"],null,["perchero.jpg"],""],
+["Almohadón Gervasoni","Deco",25164,2,"natural","Muebles",null,null,["almohadon.jpg"],"Para el Sillón Gervasoni."],
+["Almohadón Doble Gervasoni","Deco",39049,2,"natural","Muebles",null,null,["almohadon-doble.jpg"],"Para el Sillón Gervasoni Doble."],
+["Cuchita","Mascotas",27083,2,"natural","Muebles",NNB,[["Sin almohadón",27083],["Con almohadón",37183]],["cuchita.jpg"],""],
+["Comedero Mascotas","Mascotas",22092,2,"natural","Muebles",NNBM,null,["comedero.jpg"],""],
+["Rascador de Gato","Mascotas",19683,2,"natural","Muebles",["Marrón"],null,["rascador.png"],""],
+["Hamaca de Gato Kendo","Mascotas",140414,2,"natural","Muebles",["Marrón"],null,["kendo.jpg"],""]
+]);
+// Precio final por marca: Stanley +$10.000, Muebles: lista x 1,8
+var MARGEN={"Stanley":function(x){return x+10000},"Muebles":function(x){return Math.round(x*1.8)}};
+P.forEach(function(p){if(!p[5])p[5]="Stanley";var m=MARGEN[p[5]]||function(x){return x};p[2]=m(p[2]);if(p[7])p[7]=p[7].map(function(v){return [v[0],m(v[1])]})});
+function idx(n){for(var i=0;i<P.length;i++)if(P[i][0]===n)return i;return 0}
+var SW={"Natural":"#b58a5a","Negro":"#1f1f1f","Blanco":"#f3efe6","Marrón":"#5b3a20"};
+// Banner: un producto por vez. p = posición en P, t = palabra grande, s = frase, n/col = cartel, img = foto sin fondo,
+// tint = [brillo, color, sombra] del fondo (cambia toda la página al color del producto).
+var HERO=[
+ {p:16,t:"Stanley",s:"Para el mate de todos los días. Y para el de la ruta.",n:"Termo Mate System 1.2L",col:"Verde",img:"img/cut/hero-green.png",tint:["#3f7a5c","#24452f","#12281b"]},
+ {p:23,t:"Stanley",s:"Agua caliente por horas, con pico cebador.",n:"Termo Mate System 1.2L",col:"Rose Quartz",img:"img/cut/hero-rose.png",tint:["#c4868b","#7d434a","#3e2125"]},
+ {p:24,t:"Stanley",s:"Acero inoxidable, hecho para durar años.",n:"Termo Mate System 1.2L",col:"Negro",img:"img/cut/hero-black.png",tint:["#5b6562","#262c2a","#0f1211"]},
+ {p:12,t:"Stanley",s:"Más de un litro de agua fría para todo el día.",n:"Quencher 1.1L",col:"Rose Quartz",img:"img/cut/hero-quencher.png",tint:["#c79a8e","#7a5048","#352220"]}
+];
+// Muebles en el banner, intercalados con Stanley
+HERO.splice(1,0,{p:idx("Silla Málaga"),t:"Sillas",k:"Sillas, sillones y mesas tejidas",s:"Para el living, el comedor y el patio.",n:"Silla Málaga",col:"Natural",img:"img/cut/hero-malaga.png",tint:["#d49a5e","#8a5a2e","#3d2613"]});
+HERO.splice(3,0,{p:idx("Sillón Nattivo"),t:"Sillones",k:"Sillas, sillones y mesas tejidas",s:"Respaldo alto y almohadón. Para tirarte a leer.",n:"Sillón Nattivo",col:"Natural",img:"img/cut/hero-nattivo.png",tint:["#bfae84","#6e6244","#2b2618"]});
+HERO.splice(5,0,{p:idx("Sillón Maroma Cabecera"),t:"Sillones",k:"Sillas, sillones y mesas tejidas",s:"Con apoyabrazos, para la mesa de todos los días.",n:"Sillón Maroma Cabecera",col:"Natural",img:"img/cut/hero-maroma.png",tint:["#c9895f","#7b472b","#341d0f"]});
+HERO.pop();
+var MULTI=P.reduce(function(a,p){if(a.indexOf(p[5])<0)a.push(p[5]);return a},[]).length>1;
 var WA="5491126453243";
 var C={green:"#2f5d46",rose:"#e4aeb0",black:"#232826",ash:"#9a9d98",dried:"#7f8a6c"};
 var cat="Todas";
@@ -892,34 +1065,42 @@ var HOVER=window.matchMedia("(hover:hover)").matches;
 function swap(){var g=document.getElementById("grid");g.classList.add("out");setTimeout(function(){render();g.classList.remove("out")},150)}
 function f(n,min){return n.toLocaleString("es-AR",{minimumFractionDigits:min,maximumFractionDigits:2})}
 function stockTxt(s){return s===0?"Sin stock":"En stock"}
+function opts(p){return (p[6]&&p[6].length>1)||(p[7]&&p[7].length>1)}
+function waLink(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+function swHtml(p){return p[6]&&p[6].length?'<div class="sw" title="Colores: '+p[6].join(', ')+'">'+p[6].map(function(c){return '<i style="--c:'+(SW[c]||'#ccc')+'"></i>'}).join('')+'<span>'+(p[6].length>1?p[6].length+' colores':p[6][0])+'</span></div>':''}
 function render(){
   var s=document.getElementById("sort").value;
-  var l=P.filter(function(p){return cat==="Todas"||p[1]===cat});
+  var l=P.filter(function(p){return (brand==="Todas"||p[5]===brand)&&(cat==="Todas"||p[1]===cat)});
   if(s==="asc")l=l.slice().sort(function(a,b){return a[2]-b[2]});
   if(s==="desc")l=l.slice().sort(function(a,b){return b[2]-a[2]});
-  document.getElementById("grid").innerHTML=l.map(function(p,k){
+  document.getElementById("grid").innerHTML=l.map(function(p){
     var ph=(D[p[0]]||{}).i;
     var alt=ph&&ph[1]&&HOVER?'<img class="alt" loading="lazy" src="'+ph[1]+'" alt="">':'';
+    var desde=p[7]&&p[7].length>1?'<span class="from">Desde</span>':'';
+    var buy=p[3]===0?'<button class="btn" disabled>Sin stock</button>':opts(p)?'<button class="btn pick" type="button">Elegir y comprar</button>':'<a class="btn" target="_blank" rel="noopener" href="'+waLink('Hola! Quiero comprar: '+p[0]+(p[6]&&p[6].length===1?', color '+p[6][0]:'')+' ($'+f(p[2],0)+')')+'">Comprar</a>';
     return '<article class="card" tabindex="0" data-i="'+P.indexOf(p)+'"><div class="img">'+(ph?'<img loading="lazy" src="'+ph[0]+'" alt="'+p[0]+'">'+alt:art(p))+'<span class="tag">'+stockTxt(p[3])+'</span></div>'+
-    '<div class="body"><h3 class="name">'+p[0]+'</h3><div class="price">$'+f(p[2],0)+'</div>'+
+    '<div class="body">'+(MULTI&&p[5]!=="Muebles"?'<p class="brand">'+p[5]+'</p>':'')+'<h3 class="name">'+p[0]+'</h3>'+swHtml(p)+'<div class="price">'+desde+'$'+f(p[2],0)+'</div>'+
     '<div class="sub">3 x $'+f(p[2]/3,0)+' sin interés</div>'+
     '<div class="tr">$'+f(p[2]*0.9,2)+' con transferencia o depósito</div>'+
-    '<button class="more">Ver detalles</button>'+(p[3]===0?'<button class="btn" disabled>Sin stock</button>':'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero comprar: '+p[0]+' ($'+f(p[2],0)+')')+'">Comprar</a>')+'</div></article>';
+    '<button class="more">Ver detalles</button>'+buy+'</div></article>';
   }).join("");
 }
-var cats=["Todas","Termos","Mates","Botellas","Bombillas","Vasos"];
+var brand="Todas";
+var brands=["Todas"];P.forEach(function(p){if(brands.indexOf(p[5])<0)brands.push(p[5])});
 var box=document.getElementById("chips");
-cats.forEach(function(c){
-  var b=document.createElement("button");b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",c===cat);
-  b.onclick=function(){cat=c;[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x.textContent===c)});swap()};
-  box.appendChild(b);
-});
+function chip(t,on,fn,cls){var b=document.createElement("button");b.type="button";b.className="chip"+(cls?" "+cls:"");b.textContent=t;b.setAttribute("aria-pressed",on);b.onclick=fn;return b}
+function buildChips(){box.innerHTML="";
+  if(brands.length>2){var r1=document.createElement("div");r1.className="brands";brands.forEach(function(b){r1.appendChild(chip(b==="Todas"?"Todo":b,b===brand,function(){brand=b;cat="Todas";buildChips();swap()},"bchip"))});box.appendChild(r1)}
+  var cs=["Todas"];P.forEach(function(p){if((brand==="Todas"||p[5]===brand)&&cs.indexOf(p[1])<0)cs.push(p[1])});
+  var r2=document.createElement("div");r2.className="cats";cs.forEach(function(c){r2.appendChild(chip(c,c===cat,function(){cat=c;[].forEach.call(r2.children,function(x){x.setAttribute("aria-pressed",x.textContent===c)});swap()}))});box.appendChild(r2)}
+buildChips();
 document.getElementById("sort").onchange=swap;
 // Descripciones y fotos por producto: D["Nombre exacto"]={d:"descripción breve",i:["img/1.jpg",...]}
 var D={};
 // Fotos por posición en P (fotos oficiales de Stanley, en img/p/). La primera es la de la tarjeta.
 var FOTOS=[["0_0","0_1"],["1_0","1_1","1_2","1_3"],["2_0","2_1"],["3_0","3_1"],["4_0"],["5_0","5_1"],["6_0","6_2","6_1","6_3"],["1_0","1_1","1_2","1_3"],["8_0","8_2","8_1","8_3"],["9_0","9_1","9_2","9_3"],["10_0","10_2","10_3","10_4"],["11_0","11_1"],["12_0","12_1","12_2"],["13_0","13_1","13_2"],["14_0","14_1"],["15_0","15_1","15_2"],["16_0","16_1","16_2","16_3"],["17_0","17_1","17_2"],["18_0","18_1","18_2"],["19_0","19_1","19_2"],["5_0","5_1"],["21_0","21_1","21_2","21_3"],["22_0","22_1"],["23_0","23_1","23_2"],["24_0","24_1","24_2","24_3"]];
 P.forEach(function(p,k){if(FOTOS[k])D[p[0]]={i:FOTOS[k].map(function(n){return "img/p/"+n+".jpg"})}});
+P.forEach(function(p){if(p[8])D[p[0]]={i:p[8].map(function(n){return "img/ms/"+n}),d:p[9]}});
 function auto(p){
   var n=p[0],ml=(n.match(/(\d+)ml/)||[])[1];
   if(/Termo Stanley 1\.40L/.test(n))return 'Termo clásico de 1,4 L en acero inoxidable 18/8, libre de BPA y con aislamiento al vacío de doble pared. Según Stanley, mantiene el calor hasta 40 horas y el frío hasta 35. Tiene asa plegable, es a prueba de fugas y la tapa se usa como vaso.';
@@ -935,14 +1116,27 @@ function auto(p){
   return '';
 }
 var dlg=document.getElementById("dlg");
+function optHtml(p){var h='';
+  if(p[6]&&p[6].length>1)h+='<div class="opt opt-c"><span class="opt-l">Color</span><div class="opt-r">'+p[6].map(function(c){return '<button type="button" class="ob" data-oc="'+c+'" aria-pressed="false"><i style="--c:'+(SW[c]||'#ccc')+'"></i>'+c+'</button>'}).join('')+'</div></div>';
+  else if(p[6]&&p[6].length===1)h+='<div class="opt"><span class="opt-l">Color</span><div class="opt-r"><span class="ob one"><i style="--c:'+(SW[p[6][0]]||'#ccc')+'"></i>'+p[6][0]+'</span></div></div>';
+  if(p[7]&&p[7].length>1)h+='<div class="opt"><span class="opt-l">Opción</span><div class="opt-r">'+p[7].map(function(v,k){return '<button type="button" class="ob" data-ov="'+k+'" aria-pressed="'+(k===0)+'">'+v[0]+'</button>'}).join('')+'</div></div>';
+  return h}
 function art(p,s,n){return s?'<img src="'+s+'" alt="'+p[0]+(n?' – foto '+n:'')+'">':'<svg viewBox="0 0 60 100" aria-hidden="true"><rect x="18" y="2" width="24" height="14" rx="4" fill="'+C[p[4]]+'" opacity=".75"/><rect x="8" y="14" width="44" height="84" rx="10" fill="'+C[p[4]]+'"/></svg>'}
 function openP(i){
   var p=P[i],d=D[p[0]]||{},m=d.i&&d.i.length?d.i:[null];
-  var buy=p[3]===0?'<button class="btn" disabled>Sin stock</button>':'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero comprar: '+p[0]+' ($'+f(p[2],0)+')')+'">Comprar por WhatsApp</a>';
+  var buy=p[3]===0?'<button class="btn" disabled>Sin stock</button>':'<a class="btn" id="buyw" target="_blank" rel="noopener" href="#">Comprar por WhatsApp</a>';
   dlg.innerHTML='<div style="display:flex;justify-content:flex-end;padding:12px 16px 0"><button class="chip" id="cl">Cerrar</button></div><div class="dg"><div><div class="main" id="mn" tabindex="0" title="Tocar para ampliar">'+art(p,m[0],1)+'</div>'+
   (m.length>1?'<div class="th">'+m.map(function(s,k){return '<button data-k="'+k+'" aria-label="Ver foto '+(k+1)+'"'+(k===0?' aria-current="true"':'')+'>'+art(p,s,k+1)+'</button>'}).join('')+'</div>':'')+
-  '</div><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:22px">'+p[0]+'</h2><div class="sub">'+stockTxt(p[3])+'</div><div class="price">$'+f(p[2],0)+'</div><div class="sub">3 x $'+f(p[2]/3,0)+' sin interés</div><div class="tr">$'+f(p[2]*0.9,2)+' con transferencia o depósito</div>'+
+  '</div><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:22px">'+p[0]+'</h2><div class="sub">'+stockTxt(p[3])+'</div><div id="pz"></div>'+optHtml(p)+
   ((d.d||auto(p))?'<p style="margin:8px 0 0">'+(d.d||auto(p))+'</p>':'')+'<div style="margin-top:auto;display:flex;flex-direction:column">'+buy+'</div></div></div>';
+  var selC=p[6]&&p[6].length===1?p[6][0]:null,selV=p[7]?0:null;
+  function upd(){var pr=p[7]?p[7][selV][1]:p[2];dlg.querySelector('#pz').innerHTML='<div class="price">$'+f(pr,0)+'</div><div class="sub">3 x $'+f(pr/3,0)+' sin interés</div><div class="tr">$'+f(pr*0.9,2)+' con transferencia o depósito</div>';
+    var a=dlg.querySelector('#buyw');if(!a)return;var need=p[6]&&p[6].length>1&&!selC;a.classList.toggle('wait',need);a.textContent=need?'Elegí un color':'Comprar por WhatsApp';
+    a.href=need?'#':waLink('Hola! Quiero comprar: '+p[0]+(p[7]?', '+p[7][selV][0].toLowerCase():'')+(selC?', color '+selC:'')+' ($'+f(pr,0)+')')}
+  function grp(sel,fn){[].forEach.call(dlg.querySelectorAll(sel),function(b,_,all){b.onclick=function(){fn(b);[].forEach.call(dlg.querySelectorAll(sel),function(x){x.setAttribute('aria-pressed',x===b)});upd()}})}
+  grp('[data-oc]',function(b){selC=b.getAttribute('data-oc')});grp('[data-ov]',function(b){selV=+b.getAttribute('data-ov')});
+  var bw=dlg.querySelector('#buyw');if(bw)bw.addEventListener('click',function(e){if(bw.classList.contains('wait')){e.preventDefault();var o=dlg.querySelector('.opt-c');if(o){o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake')}}});
+  upd();
   var mn=dlg.querySelector('#mn'),cur=0,ths=dlg.querySelectorAll('.th button');
   if(m.length>1){
     var arrow=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
@@ -972,7 +1166,7 @@ function openP(i){
 }
 dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
 var gr=document.getElementById("grid");
-gr.onclick=function(e){if(e.target.closest("a,.btn"))return;var c=e.target.closest(".card");if(c)openP(+c.dataset.i)};
+gr.onclick=function(e){if(e.target.closest("a,.btn:not(.pick)"))return;var c=e.target.closest(".card");if(c)openP(+c.dataset.i)};
 gr.onkeydown=function(e){if(e.key==="Enter"&&e.target.classList.contains("card"))openP(+e.target.dataset.i)};
 
 // Entradas al hacer scroll
@@ -1024,7 +1218,7 @@ document.addEventListener('visibilitychange',function(){document.body.classList.
     if(rm.matches)return;
     var vh=innerHeight,y=scrollY,max=document.documentElement.scrollHeight-vh;
     var pg=max>0?Math.round(y/max*1000)/1000:0;
-    if(pg!==lastPage){lastPage=pg;root.style.setProperty('--page',pg)}
+    if(pg!==lastPage){lastPage=pg;(PGEL||(PGEL=document.querySelector('.progress'))).style.setProperty('--page',pg)}
     var hh=hero.offsetHeight,hs=Math.round(Math.min(1,Math.max(0,y/hh))*1000)/1000;
     if(hs!==lastHs){lastHs=hs;hero.style.setProperty('--hs',hs)}
     items.forEach(function(it){
@@ -1041,6 +1235,7 @@ document.addEventListener('visibilitychange',function(){document.body.classList.
   rm.addEventListener&&rm.addEventListener('change',req);
   req();
 })();
+var PGEL=null;
 // Titulos: separar en palabras para la entrada con mascara
 [].forEach.call(document.querySelectorAll('.sec-head h2'),function(h){
   var words=h.textContent.trim().split(/\s+/);
@@ -1056,8 +1251,8 @@ document.addEventListener('visibilitychange',function(){document.body.classList.
 })();
 // Tarjetas: entrada en cascada cuando aparecen en pantalla
 var cardIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
-  var j=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--d',(j++*90)+'ms');e.target.classList.add('seen');cardIO.unobserve(e.target)}});
-},{threshold:.12,rootMargin:'0px 0px -30px 0px'}):null;
+  var j=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--d',Math.min(j++,3)*60+'ms');e.target.classList.add('seen');cardIO.unobserve(e.target)}});
+},{threshold:0,rootMargin:'0px 0px 120px 0px'}):null;
 function watchCards(){[].forEach.call(document.querySelectorAll('.card:not(.seen)'),function(c){if(cardIO)cardIO.observe(c);else c.classList.add('seen')})}
 var _render=render;render=function(){_render();watchCards()};
 
@@ -1104,13 +1299,13 @@ if(HOVER)document.getElementById('grid').addEventListener('pointermove',function
 // Velocidad del scroll + sticker que gira (un solo bucle)
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)'),root=document.documentElement,badge=document.querySelector('.badge svg');
-  var lastY=scrollY,vel=0,shown=0,rot=0,lastRot=-1;
+  var lastY=scrollY,vel=0,shown=0,rot=0,lastRot=-1,VELS=[].slice.call(document.querySelectorAll('.tapes,.sec-head h2'));
   function loop(){
     if(!rm.matches&&!document.hidden){
       var y=scrollY,v=y-lastY;lastY=y;
       vel+=(v-vel)*.12;
       var vv=Math.round(Math.max(-1,Math.min(1,vel/45))*100)/100;
-      if(vv!==shown){shown=vv;root.style.setProperty('--vel',vv)}
+      if(vv!==shown){shown=vv;VELS.forEach(function(e){e.style.setProperty('--vel',vv)})}
       if(badge&&y<innerHeight*1.2){rot=(rot+.18+Math.abs(vel)*.25)%360;var r=Math.round(rot*10)/10;if(r!==lastRot){lastRot=r;badge.style.setProperty('--rot',r)}}
     }
     requestAnimationFrame(loop);
@@ -1178,6 +1373,15 @@ if(HOVER)document.getElementById('grid').addEventListener('pointermove',function
 // Banner: carrusel de productos
 (function(){
   var card=document.querySelector('.h2-card');if(!card)return;
+  var root=document.documentElement.style,tEl=card.querySelector('.h2-title'),sEl=card.querySelector('.h2-sub'),kEl=card.querySelector('.h2-kicker'),K0=kEl.textContent;
+  card.querySelector('.h2-stage').innerHTML=HERO.map(function(h,k){return '<figure class="slide'+(k?'':' on')+'" data-k="'+k+'" aria-hidden="'+(k?'true':'false')+'"><span class="s-shadow"></span><div class="s-float"><img class="s-back solo" src="'+h.img+'" alt="'+h.n+' '+h.col+'"'+(k?' loading="lazy"':'')+'></div><button class="s-cap" type="button" data-p="'+h.p+'" tabindex="'+(k?-1:0)+'"><span class="s-n">'+h.n+'</span><span class="s-c">'+h.col+'</span><span class="s-p" data-price="'+h.p+'"></span><span class="s-go">Ver producto</span></button></figure>'}).join('');
+  card.querySelector('.h2-thumbs').innerHTML=HERO.map(function(h,k){return '<button class="h2-thumb" type="button" role="tab" data-k="'+k+'" aria-selected="'+(k?'false':'true')+'" aria-label="Ver '+h.n+' '+h.col+'"><img src="'+h.img+'" alt=""></button>'}).join('');
+  card.querySelector('.h2-dots').innerHTML=HERO.map(function(h,k){return '<span data-k="'+k+'"'+(k?'':' class="on"')+'></span>'}).join('');
+  function swapTxt(el,txt,cb){if(el.textContent===txt)return;el.classList.add('swap');setTimeout(function(){el.textContent=txt;if(cb)cb();el.classList.remove('swap')},300)}
+  function paint(k,first){var h=HERO[k];root.setProperty('--t1',h.tint[0]);root.setProperty('--t2',h.tint[1]);root.setProperty('--t3',h.tint[2]);
+    if(first){tEl.textContent=h.t;sEl.textContent=h.s;kEl.textContent=h.k||K0}else{swapTxt(tEl,h.t);swapTxt(sEl,h.s);swapTxt(kEl,h.k||K0)}
+    tEl.classList.toggle('long',h.t.length>8)}
+  paint(0,true);
   var slides=[].slice.call(card.querySelectorAll('.slide')),thumbs=[].slice.call(card.querySelectorAll('.h2-thumb')),dots=[].slice.call(card.querySelectorAll('.h2-dots span'));
   var cur=0,timer=null,DUR=5500,rm=matchMedia('(prefers-reduced-motion: reduce)'),paused=false,visible=true;
   [].forEach.call(card.querySelectorAll('[data-price]'),function(e){var p=P[+e.getAttribute('data-price')];if(p)e.textContent='$'+f(p[2],0)});
@@ -1185,7 +1389,7 @@ if(HOVER)document.getElementById('grid').addEventListener('pointermove',function
   function show(k){if(k===cur)return;var old=slides[cur];
     old.classList.remove('on');old.classList.add('off');old.setAttribute('aria-hidden','true');old.querySelector('.s-cap').tabIndex=-1;
     setTimeout(function(){old.classList.remove('off')},1100);
-    cur=k;var s=slides[k];s.classList.add('on');s.setAttribute('aria-hidden','false');s.querySelector('.s-cap').tabIndex=0;
+    cur=k;paint(k);var s=slides[k];s.classList.add('on');s.setAttribute('aria-hidden','false');s.querySelector('.s-cap').tabIndex=0;
     thumbs.forEach(function(t,i){t.setAttribute('aria-selected',i===k)});dots.forEach(function(d,i){d.classList.toggle('on',i===k)});
     run()}
   function run(){thumbs.forEach(function(t){t.classList.remove('run')});clearTimeout(timer);
@@ -1205,6 +1409,32 @@ if(HOVER)document.getElementById('grid').addEventListener('pointermove',function
 })();
 // Menú: transparente arriba, vidrio al bajar
 (function(){var nav=document.querySelector('.topnav');function u(){nav.classList.toggle('solid',scrollY>60)}addEventListener('scroll',u,{passive:true});u()})();
+// ===== FOTOS DE ABAJO =====
+// Para cambiarlas, escribí parte del nombre del producto tal como aparece en el catálogo.
+// Van rotando solas, cada una con el color de su producto.
+var ABAJO={
+  porque:["Mate System 1.2L Verde","Silla Málaga","Mate System 1.2L Rose Quartz","Sillón Nattivo","Mate System 1.2L Negro","Sillón Maroma Cabecera"],
+  regalo:["Mate System 1.2L Rose Quartz","Quencher","Lámpara Venezia","Mate Classic 236ml Rose"]
+};
+(function(){
+  var CUT={16:"img/cut/hero-green.png",23:"img/cut/hero-rose.png",24:"img/cut/hero-black.png",12:"img/cut/hero-quencher.png",4:"img/cut/4_0.png",0:"img/cut/0_0.png",1:"img/cut/1_0.png",2:"img/cut/2_0.png",5:"img/cut/5_0.png",6:"img/cut/6_0.png"};
+  var NCUT={"Silla Málaga":"img/cut/hero-malaga.png","Sillón Nattivo":"img/cut/hero-nattivo.png","Sillón Maroma Cabecera":"img/cut/hero-maroma.png","Silla Tulum Max Cabecera":"img/cut/hero-tulum-cab.png","Silla Tulum Max":"img/cut/hero-tulum-max.png"};
+  var TINT={green:["#3f7a5c","#24452f","#12281b"],rose:["#c4868b","#7d434a","#3e2125"],black:["#5b6562","#262c2a","#0f1211"],natural:["#d49a5e","#8a5a2e","#3d2613"],ash:["#a7aba5","#5d625c","#262925"],dried:["#9aa57f","#56603f","#232818"]};
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  function find(q){var w=norm(q).split(/\s+/);for(var i=0;i<P.length;i++){var n=norm(P[i][0]);if(w.every(function(x){return n.indexOf(x)>=0}))return i}return -1}
+  function item(q){var i=find(q);if(i<0)return null;var p=P[i],img=CUT[i]||NCUT[p[0]]||null,cut=!!img;
+    if(!img&&p[8]&&p[8][0])img="img/ms/"+p[8][0],cut=/\.png$/.test(p[8][0]);
+    if(!img){var d=D[p[0]];img=d&&d.i&&d.i[0];cut=false}
+    return img?{img:img,cut:cut,alt:p[0],tint:TINT[p[4]]||TINT.natural}:null}
+  [].forEach.call(document.querySelectorAll('[data-fotos]'),function(box){
+    var list=(ABAJO[box.getAttribute('data-fotos')]||[]).map(item).filter(Boolean),img=box.querySelector('.rot-img');
+    if(!list.length||!img)return;var k=0,vis=false,rm=matchMedia('(prefers-reduced-motion: reduce)');
+    function set(h){img.src=h.img;img.alt=h.alt;box.classList.toggle('light',!h.cut);box.style.setProperty('--w1',h.tint[0]);box.style.setProperty('--w2',h.tint[1]);box.style.setProperty('--w3',h.tint[2])}
+    set(list[0]);if(list.length<2)return;
+    setInterval(function(){if(!vis||rm.matches)return;k=(k+1)%list.length;var h=list[k];img.classList.add('out');setTimeout(function(){set(h);img.classList.remove('out')},450)},4200);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(box);else vis=true;
+  });
+})();
 render();
 </script>
 </body>
